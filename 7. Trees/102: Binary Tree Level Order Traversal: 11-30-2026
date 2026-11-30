@@ -1,0 +1,63 @@
+# Problem link: https://leetcode.com/problems/binary-tree-level-order-traversal/
+# Difficulty: Medium
+
+# Problem statement:
+# Given the root of a binary tree, return the level order traversal of its nodes' values. (i.e., from left to right, level by level).
+
+# Solution: Soln. 1: time complexity O(N) and space complexity O(H).
+#           Soln. 2: time complexity O(N) and space complexity O(H).
+#           Note: BFS (Soln. 2) seems to be the natural solution, as this problem calls for a level-order traversal
+
+
+
+# Soln. 1: Deapth first search, stack. Needs to keep track of level as well
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:
+        if not root:
+            return root
+        res = []
+        stack = [(root, 0)]
+        while stack:
+            Celem, level = stack.pop()
+            if level >= len(res):
+                res.append([Celem.val])
+            else:
+                res[level].append(Celem.val)
+            if Celem.right:
+                stack.append((Celem.right, level+1))
+            if Celem.left:
+                stack.append((Celem.left, level+1))
+        return res
+
+
+
+# Soln. 2: Breadth first search, queue. Without keeping track of level 
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:
+        if not root:
+            return []
+        res = []
+        queue = [root]
+        while queue:
+            n, curr_level = len(queue), []
+            for _ in range(n):
+                node = queue.pop(0)
+                curr_level.append(node.val)
+                if node.left:
+                    queue.append(node.left)
+                if node.right:
+                    queue.append(node.right)
+            res.append(curr_level)
+        return res
