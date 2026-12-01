@@ -1,7 +1,7 @@
 The tree traversal falls into 2 main categories:
 
 
-1. Depth-First Search (DFS)
+##1. Depth-First Search (DFS)
 DFS explores as far down a branch as possible before backtracking. 
 It is typically implemented using recursion or an explicit stack and has three standard variants for binary trees based on when the root node is visited:
 
@@ -13,7 +13,7 @@ It is typically implemented using recursion or an explicit stack and has three s
         It is used to safely delete a tree from leaves to root or evaluate postfix expressions.
 
 
-2. Breadth-First Search (BFS)
+##2. Breadth-First Search (BFS)
 BFS explores the tree horizontally rather than vertically, using a First-In, First-Out (FIFO) queue.
 
 • Level-Order Traversal. Visits nodes level by level from top to bottom, moving left to right across each depth. 
