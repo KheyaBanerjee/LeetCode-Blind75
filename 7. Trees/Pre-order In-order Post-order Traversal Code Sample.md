@@ -1,7 +1,6 @@
 # 1. PREORDER (Root -> Left -> Right)
 
-'''
-def preorder(root):
+'''def preorder(root):
     if not root: return []
     result, stack = [], [root]    
     while stack:
@@ -15,8 +14,7 @@ def preorder(root):
 
 # 2. INORDER (Left -> Root -> Right)
 
-'''
-def inorder(root):
+'''def inorder(root):
     result, stack = [], []
     curr = root    
     while curr or stack:
@@ -32,8 +30,7 @@ def inorder(root):
 
 # 3. POSTORDER (Left -> Right -> Root)
 
-'''
-def postorder(root):
+'''def postorder(root):
     if not root: return []
     result, stack = [], [root]    
     while stack:
