@@ -1,0 +1,61 @@
+# Problem link: https://leetcode.com/problems/validate-binary-search-tree/
+# Difficulty: Medium
+
+# Problem statement:
+# Given the root of a binary tree, determine if it is a valid binary search tree (BST).
+# A valid BST is defined as follows:
+#   The left subtree of a node contains only nodes with keys strictly less than the node's key.
+#   The right subtree of a node contains only nodes with keys strictly greater than the node's key.
+#   Both the left and right subtrees must also be binary search trees.
+
+# Solution: Soln. 1: time complexity O(N) and space complexity O(H), balanced O(logN), skewed O(N).
+#           Soln. 2: time complexity O(N) and space complexity O(1).
+#           Note: Simply checking the neighbors are not enough. Instead compare with left and right bound for each node.
+#           Note: Preorder traversal (Soln. 1) seems to be the natural solution. Still need some more practice for the recursive solution.
+
+
+
+
+
+# Soln. 1: Preorder traversal
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def isValidBST(self, root: Optional[TreeNode]) -> bool:
+        stack, prev = [], None
+        curr = root
+        while curr or stack:
+            while curr:
+                stack.append(curr)
+                curr = curr.left
+            curr = stack.pop(-1)
+            if prev and prev.val >= curr.val:
+                return False
+            prev = curr
+            curr = curr.right
+        return True
+
+
+
+
+
+# Soln. 2: Recursive validation
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def isValidBST(self, root: Optional[TreeNode]) -> bool:
+        def isValid(node, left=float('-inf'), right=float('inf')):
+            if not node:
+                return True
+            if not (node.val < right and node.val > left):
+                return False
+            return isValid(node.left, left, node.val) and isValid(node.right, node.val, right)
+        return isValid(root)
