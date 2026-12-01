@@ -1,4 +1,5 @@
 # 1. PREORDER (Root -> Left -> Right)
+
 '''
 def preorder(root):
     if not root: return []
@@ -13,6 +14,7 @@ def preorder(root):
 
 
 # 2. INORDER (Left -> Root -> Right)
+
 '''
 def inorder(root):
     result, stack = [], []
@@ -29,6 +31,7 @@ def inorder(root):
 
 
 # 3. POSTORDER (Left -> Right -> Root)
+
 '''
 def postorder(root):
     if not root: return []
