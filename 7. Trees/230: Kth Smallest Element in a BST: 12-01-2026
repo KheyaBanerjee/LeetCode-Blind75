@@ -1,0 +1,82 @@
+# Problem link: https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+# Difficulty: Medium
+
+# Problem statement:
+# Given the root of a binary search tree, and an integer k, return the kth smallest value (1-indexed) of all the values of the nodes in the tree.
+
+# Solution: Soln. 1: time complexity O(N) and space complexity O(H).
+#           Soln. 2: time complexity O(H)? and space complexity O(H).
+#           Soln. 3: time complexity O(N) and space complexity O(H).
+#           Note: Soln. 2 might work for the follow-up. Stitt need some more practice for the recursive solution.
+
+
+
+
+
+# Soln. 1: Iterative, Inorder
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:        
+        res, stack = [], []
+        curr = root
+        while curr or stack:
+            while curr:
+                stack.append(curr)
+                curr = curr.left
+            curr = stack.pop()
+            res.append(curr.val)
+            curr = curr.right
+        return res[k-1]
+        
+
+
+
+# Soln. 2: Iterative, Inorder, Without extra memory
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
+        n, stack = 0, []
+        curr = root
+        while curr or stack:
+            while curr:
+                stack.append(curr)
+                curr = curr.left
+            curr = stack.pop()
+            n += 1
+            if n == k:
+                return curr.val
+            curr = curr.right
+    
+
+
+
+
+
+# Soln. 3: Recursive, Inorder
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
+        res = []
+        def Inorder(node, res):
+            if not node:
+                return None
+            Inorder(node.left, res)
+            res.append(node.val)
+            Inorder(node.right, res)
+        Inorder(root, res)
+        return res[k-1]
