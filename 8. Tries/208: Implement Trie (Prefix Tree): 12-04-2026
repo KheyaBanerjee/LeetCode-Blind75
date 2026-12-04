@@ -1,1 +1,55 @@
+# Problem link: https://leetcode.com/problems/implement-trie-prefix-tree/
+# Difficulty: Medium
 
+# Problem statement:
+# A trie or prefix tree is a tree data structure used to efficiently store and retrieve keys in a dataset of strings. 
+# There are various applications of this data structure, such as autocomplete and spellchecker.
+# Implement the Trie class:
+
+
+
+# Solution: All 3 operations - insert, search and startsWith has time complexity O(M) and space complexity O(M). M is the length of the word.
+#        Note: Lookup time does not depend on the total number of words stored in the tree.
+
+
+
+
+
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.endOfWord = False
+
+class Trie:
+    def __init__(self):
+        self.root = TrieNode()
+        
+    def insert(self, word: str) -> None:
+        curr = self.root
+        for char in word:
+            if char not in curr.children:
+                curr.children[char] = TrieNode()
+            curr = curr.children[char]
+        curr.endOfWord = True        
+
+    def search(self, word: str) -> bool:
+        curr = self.root
+        for char in word:
+            if char not in curr.children:
+                return False
+            curr = curr.children[char]
+        return curr.endOfWord        
+
+    def startsWith(self, prefix: str) -> bool:
+        curr = self.root
+        for char in prefix:
+            if char not in curr.children:
+                return False
+            curr = curr.children[char]
+        return True     
+
+# Your Trie object will be instantiated and called as such:
+# obj = Trie()
+# obj.insert(word)
+# param_2 = obj.search(word)
+# param_3 = obj.startsWith(prefix)        
