@@ -9,7 +9,7 @@
 
 
 # Solution: time complexity O(N) and space complexity O(H).
-#           Note: Both the solutions are very similar, just written in a slightly different ways.
+#           Note: You can either save "res" as a list and use res[0], or can use the nonlocal function.
 
 
 
