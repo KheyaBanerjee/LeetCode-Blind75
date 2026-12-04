@@ -1,0 +1,52 @@
+# Problem link: https://leetcode.com/problems/design-add-and-search-words-data-structure/
+# Difficulty: Medium
+
+# Problem statement:
+# Design a data structure that supports adding new words and finding if a string matches any previously added string.
+
+
+# Solution: time complexity O(N) and space complexity O(N).
+#           Note: I have tried to do this iteratively, but failed. Also, this needs more practice.
+
+
+
+
+# DFS, Iterative
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.EndOfWord = False    
+
+class WordDictionary:
+    def __init__(self):
+        self.root = TrieNode()        
+
+    def addWord(self, word: str) -> None:
+        curr = self.root
+        for char in word:
+            if char not in curr.children:
+                curr.children[char] = TrieNode()
+            curr = curr.children[char]
+        curr.EndOfWord = True        
+
+    def search(self, word: str) -> bool:
+        def DFS(j, root):
+            curr = root
+            for i in range(j, len(word)):
+                char = word[i]
+                if char == '.':
+                    for child in curr.children.values():
+                        if DFS(i + 1, child):
+                            return True
+                    return False
+                else:
+                    if char not in curr.children:
+                        return False
+                    curr = curr.children[char]
+            return curr.EndOfWord
+        return DFS(0, self.root)      
+
+# Your WordDictionary object will be instantiated and called as such:
+# obj = WordDictionary()
+# obj.addWord(word)
+# param_2 = obj.search(word)
