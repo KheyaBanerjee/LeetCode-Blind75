@@ -1,0 +1,55 @@
+# Problem link: https://leetcode.com/problems/serialize-and-deserialize-binary-tree/
+# Difficulty: Hard
+
+# Problem statement:
+# Design an algorithm to serialize and deserialize a binary tree. There is no restriction on how your serialization/deserialization algorithm should work. 
+# You just need to ensure that a binary tree can be serialized to a string and this string can be deserialized to the original tree structure.
+
+
+# Solution: time complexity O(N) and space complexity O(H).
+#           Note: It can be done using BFS as well but using Preorder DFS gives the root node as first element; which is easier.
+
+
+
+
+# DFS, Preorder
+# Definition for a binary tree node.
+# class TreeNode(object):
+#     def __init__(self, x):
+#         self.val = x
+#         self.left = None
+#         self.right = None
+
+class Codec:
+
+    def serialize(self, root):
+        res = []
+        def DFS(node):
+            if not node:
+                res.append("Null")
+                return
+            res.append(str(node.val))
+            DFS(node.left)
+            DFS(node.right)
+        DFS(root)
+        return "#".join(res)
+        
+
+    def deserialize(self, data):
+        nodes = data.split('#')
+        self.idx = 0
+        def DFS():
+            if nodes[self.idx] == "Null":
+                self.idx += 1
+                return None
+            node = TreeNode(int(nodes[self.idx]))
+            self.idx += 1
+            node.left = DFS()
+            node.right = DFS()
+            return node
+        return DFS()      
+
+# Your Codec object will be instantiated and called as such:
+# ser = Codec()
+# deser = Codec()
+# ans = deser.deserialize(ser.serialize(root))
