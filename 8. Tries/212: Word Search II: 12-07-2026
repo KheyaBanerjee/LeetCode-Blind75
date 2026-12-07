@@ -1,0 +1,38 @@
+# Problem link: https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+# Difficulty: Medium
+
+# Problem statement:
+# Given an m x n board of characters and a list of strings words, return all words on the board.
+# Each word must be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. 
+# The same letter cell may not be used more than once in a word.
+
+# Solution: Soln. 1: time complexity O(L*M*N*3^L) and space complexity O(M*N).
+#           Soln. 2: time complexity O(H)? and space complexity O(H).--------------
+#           Note: I have tried to modify the code of "Word Search" with simple backtracking in a loop of all words, but it does not pass the final submission. Test cases are fine. Can't figure out why. Need to try the Trie solution. Saving the code for reference.
+
+
+
+
+# Soln. 1: Backtracking in a loop ------ does not work for all the submission cases
+class Solution:
+    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:
+        resarr = []
+        if not board:
+            return False
+        for word in words:            
+            for i in range(len(board)):
+                for j in range(len(board[0])):                    
+                    if self.backtracking(board, i, j, word): 
+                        resarr.append(str(word))
+        return resarr
+
+    def backtracking(self, board, rowid, colid, path): 
+        if len(path) == 0:
+            return True
+        if (rowid < 0 or rowid > len(board)-1) or (colid < 0 or colid > len(board[0])-1) or board[rowid][colid] != path[0]:
+            return False
+        tmp = board[rowid][colid]
+        board[rowid][colid] = '#'
+        res = self.backtracking(board, rowid+1, colid, path[1:]) or self.backtracking(board, rowid-1, colid, path[1:]) or self.backtracking(board, rowid, colid+1, path[1:]) or self.backtracking(board, rowid, colid-1, path[1:])        
+        board[rowid][colid] = tmp
+        return res
