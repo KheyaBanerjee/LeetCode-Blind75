@@ -1,1 +1,37 @@
+# Problem link: https://leetcode.com/problems/word-search/
+# Difficulty: Medium
 
+# Problem statement:
+# Given an m x n grid of characters board and a string word, return true if word exists in the grid.
+# The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. 
+# The same letter cell may not be used more than once.
+
+
+# Solution: time complexity O(m*n*3^L), often loosely written as O(m*n*4^L). Because in every subsequent recursion loop (after the initial one), you cannot go back to the previous cell.
+#        space complexity O(L), where L = length of the word. Using the marking '*' of the previous cell removes the need of an extra 'visited' matrix with space O(m*n).
+#        Note: Backtracking and search pruning maybe?
+
+
+
+
+# Backtracking
+class Solution:
+    def exist(self, board: List[List[str]], word: str) -> bool:
+        if not board:
+            return False
+        for i in range(len(board)):
+            for j in range(len(board[0])):
+                if self.backtracking(board, i, j, word):
+                    return True
+        return False
+
+    def backtracking(self, board, rowid, colid, path):
+        if len(path) == 0:
+            return True
+        if (rowid < 0 or rowid > len(board)-1) or (colid < 0 or colid > len(board[0])-1) or (board[rowid][colid] != path[0]):
+            return False
+        tmp = board[rowid][colid]
+        board[rowid][colid] = '*'
+        res = self.backtracking(board, rowid+1, colid, path[1:]) or self.backtracking(board, rowid, colid+1, path[1:]) or self.backtracking(board, rowid-1, colid, path[1:]) or self.backtracking(board, rowid, colid-1, path[1:])
+        board[rowid][colid] = tmp
+        return res
