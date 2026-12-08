@@ -1,0 +1,29 @@
+# Problem link: https://leetcode.com/problems/combination-sum/
+# Difficulty: Medium
+
+# Problem statement:
+# Given an array of distinct integers candidates and a target integer target, return a list of all unique combinations of candidates where the chosen numbers sum to target. 
+# You may return the combinations in any order. The same number may be chosen from candidates an unlimited number of times. 
+# Two combinations are unique if the frequency of at least one of the chosen numbers is different.
+
+# Solution: time complexity O(N^(T/M+1)) and space complexity O(T/M).
+#           Note: Since elements can be reused unlimited times, the longest possible path in the recursion tree occurs when you repeatedly add the smallest candidate (M) until you reach or exceed the target (T).
+
+
+
+
+
+# Backtracking
+class Solution:
+    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:     
+        res = []
+        self.backtracking(candidates, [], res, target)
+        return res
+    def backtracking(self, nums, path, res, target):
+        if target == 0:
+            res.append(path)
+            return
+        if target < 0:
+            return
+        for i, c in enumerate(nums):
+            self.backtracking(nums[i:], path+[c], res, target-c)
