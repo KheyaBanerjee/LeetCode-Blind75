@@ -1,0 +1,49 @@
+# Problem link: https://leetcode.com/problems/find-median-from-data-stream/
+# Difficulty: Hard
+
+# Problem statement:
+# Implement the MedianFinder class:
+# MedianFinder() initializes the MedianFinder object.
+# void addNum(int num) adds the integer num from the data stream to the data structure.
+# double findMedian() returns the median of all elements so far. Answers within 10-5 of the actual answer will be accepted.
+
+
+# Solution: time complexity O(logN) for addNum (heappush and heappop) but O(1) for findMedian (min value of the heap), space complexity O(N).
+#        Note: Uses 2 heaps to keep track of values needed for median - one maxheap and another minheap.
+
+
+
+
+
+class MedianFinder:
+
+    def __init__(self):
+        # 2 heaps: small_heap -> maxheap, large_heap -> minheap
+        self.small_heap, self.large_heap = [], []        
+
+    def addNum(self, num: int) -> None:
+        # Python only has minheap, for maxheap multiply with -1
+        heapq.heappush(self.small_heap, -1*num)
+        # Condition 1: check if the max value if small_heap <= the min value of large_heap
+        if self.small_heap and self.large_heap and (-1*self.small_heap[0]) > self.large_heap[0]:
+            val = -1 * heapq.heappop(self.small_heap)
+            heapq.heappush(self.large_heap, val)
+        # Condition 2: check the length of 2 lists
+        if len(self.small_heap) > len(self.large_heap) + 1:
+            val = -1 * heapq.heappop(self.small_heap)
+            heapq.heappush(self.large_heap, val)
+        if len(self.large_heap) > len(self.small_heap) + 1:
+            val = heapq.heappop(self.large_heap)
+            heapq.heappush(self.small_heap, -1*val)       
+
+    def findMedian(self) -> float:
+        if len(self.small_heap) > len(self.large_heap):
+            return -1*self.small_heap[0]
+        if len(self.large_heap) > len(self.small_heap):
+            return self.large_heap[0]
+        return (-1*self.small_heap[0] + self.large_heap[0]) / 2
+        
+# Your MedianFinder object will be instantiated and called as such:
+# obj = MedianFinder()
+# obj.addNum(num)
+# param_2 = obj.findMedian()
