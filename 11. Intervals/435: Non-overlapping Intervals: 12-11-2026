@@ -1,0 +1,49 @@
+# Problem link: https://leetcode.com/problems/non-overlapping-intervals/
+# Difficulty: Medium
+
+# Problem statement:
+# Given an array of intervals where intervals[i] = [starti, endi], return the minimum number of intervals you need to remove to make the rest of the intervals non-overlapping.
+# Note that intervals which only touch at a point are non-overlapping.
+
+
+
+# Solution: Soln. 1: time complexity O(logN) for sorting + O(N) for scanning the array, i.e. O(logN) and space complexity O(N).
+#           Soln. 2: time complexity O(logN) for sorting + O(N) for scanning the array, i.e. O(logN) and space complexity O(N).
+#           Note: I prefer Soln. 2, because sorting according to start value seems easier for me.
+
+
+
+
+
+
+# Soln. 1: Greedy, pick interval with smallest end time - Sorting the end values
+class Solution:
+    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:        
+        intervals.sort(key = lambda x : x[1])
+        end, count = float('-inf'), 0
+        for interval in intervals:
+            if interval[0] >= end:
+                end = interval[1]
+            else:
+                count += 1
+        return count
+
+
+
+
+
+
+# Soln. 2: Greedy, pick interval with smallest end time - Sorting the start value
+class Solution:
+    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:      
+        intervals.sort(key = lambda x : x[0])
+        prevEnd, count = intervals[0][1], 0
+        for interval in intervals[1:]:
+            # If it does not overlap
+            if prevEnd <= interval[0]:
+                prevEnd = interval[1]
+            # If it overlaps
+            else:
+                count += 1
+                prevEnd = min(prevEnd, interval[1])
+        return count
