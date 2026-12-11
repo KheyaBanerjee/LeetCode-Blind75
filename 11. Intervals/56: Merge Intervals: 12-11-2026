@@ -1,0 +1,26 @@
+# Problem link: https://leetcode.com/problems/merge-intervals/
+# Difficulty: Medium
+
+# Problem statement:
+# Given an array of intervals where intervals[i] = [starti, endi], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input.
+
+
+
+# Solution: time complexity O(logN) for sorting + O(N) for scanning the array, i.e. O(logN) and space complexity O(N).
+
+
+
+
+# This does not seem to follow any particular coding pattern. Check the comments before if/else statements.
+class Solution:
+    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+        intervals.sort(key = lambda x : x[0])
+        res = []
+        for interval in intervals:
+            # If it does not overlap
+            if not res or res[-1][1] < interval[0]:
+                res.append(interval)
+            # If it overlaps
+            else:
+                res[-1][1] = max(res[-1][1], interval[1])
+        return res
