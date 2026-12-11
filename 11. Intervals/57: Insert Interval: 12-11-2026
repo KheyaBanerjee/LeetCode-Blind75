@@ -1,0 +1,31 @@
+# Problem link: https://leetcode.com/problems/insert-interval/
+# Difficulty: Medium
+
+# Problem statement:
+# You are given an array of non-overlapping intervals. The intervals are sorted in ascending order by starti. 
+# You are also given an interval newInterval = [start, end] that represents the start and end of another interval. Two intervals are considered overlapping if they share at least one point.
+# Insert newInterval into intervals such that intervals is still sorted in ascending order by starti and intervals still does not have any overlapping intervals (merge overlapping intervals if necessary).
+# Return intervals after the insertion.
+
+
+
+# Solution: time complexity O(N) and space complexity O(N).
+
+
+# This does not seem to follow any particular coding pattern. Check the comments before if/else statements.
+class Solution:
+    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:
+        res = []
+        for i in range(len(intervals)):
+            # If the newInterval ends before the current one, add it and return result
+            if newInterval[1] < intervals[i][0]: 
+                res.append(newInterval)
+                return res + intervals[i : ]
+            # If the newInterval starts after the current one, add the current one to the result
+            elif newInterval[0] > intervals[i][1]:
+                res.append(intervals[i])
+            # If none of those above 2 conditions satisfies, there is an overlap
+            else:
+                newInterval = [min(newInterval[0], intervals[i][0]), max(newInterval[1], intervals[i][1])]
+        res.append(newInterval)
+        return res
