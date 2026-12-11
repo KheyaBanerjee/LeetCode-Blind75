@@ -1,0 +1,32 @@
+# Problem link: https://leetcode.com/problems/meeting-rooms-ii/
+# Difficulty: Medium
+
+# Problem statement:
+# Given an array of meeting time intervals intervals where intervals[i] = [starti, endi], return the minimum number of conference rooms required.
+
+
+
+# Solution: time complexity O(logN) for sorting + O(N) for scanning the array, i.e. O(logN) and space complexity O(N).
+#           Note: Use 2 sorted array of start and end times; because it does not matter which meeting room is getting used. 
+#                 I have done a heap solution before, but that data structure is not needed.
+
+
+
+
+
+
+
+class Solution:
+    def minMeetingRooms(self, intervals: List[List[int]]) -> int:
+        startList, endList = sorted([i[0] for i in intervals]), sorted([i[1] for i in intervals])     
+        start, end = 0, 0
+        count, maxCount = 0, 0
+        while start < len(startList) :
+            if startList[start] < endList[end]: # Meeting started
+                count += 1
+                start +=1
+            else: # Meeting ended
+                count -= 1
+                end += 1
+            maxCount = max(maxCount, count)
+        return maxCount
