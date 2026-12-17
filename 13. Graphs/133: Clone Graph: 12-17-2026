@@ -1,0 +1,62 @@
+# Problem link: https://leetcode.com/problems/clone-graph/
+# Difficulty: Medium
+
+# Problem statement:
+# Given a reference of a node in a connected undirected graph. Return a deep copy (clone) of the graph.
+# Each node in the graph contains a value (int) and a list (List[Node]) of its neighbors.
+
+
+# Solution: Soln. 1: time complexity O(E+V) and space complexity O(V) where E and V are edges and vertices, respectively.
+#           Soln. 2: time complexity O(E+V) and space complexity O(V) where E and V are edges and vertices, respectively.
+#           Note: Need more practice. Not very confidant.
+
+
+
+
+# Soln. 1: BFS, iterative
+"""
+# Definition for a Node.
+class Node:
+    def __init__(self, val = 0, neighbors = None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+"""
+class Solution:
+    def cloneGraph(self, node: 'Node') -> 'Node':
+        if not node:
+            return node
+        clone, queue = {}, collections.deque([node])
+        clone[node] = Node(node.val, [])
+        while queue:
+            curr_node = queue.popleft()
+            for neighbor in curr_node.neighbors:
+                if neighbor not in clone:
+                    clone[neighbor] = Node(neighbor.val, [])
+                    queue.append(neighbor)
+                clone[curr_node].neighbors.append(clone[neighbor])
+        return clone[node]
+        
+            
+
+
+
+
+
+# Soln. 2: DFS, recursive
+"""
+# Definition for a Node.
+class Node:
+    def __init__(self, val = 0, neighbors = None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+"""
+        clone = {}
+        def DFS(node):
+            if node in clone:
+                return clone[node]
+            copy = Node(node.val)
+            clone[node] = copy
+            for neighbor in node.neighbors:
+                copy.neighbors.append(DFS(neighbor))
+            return copy
+        return DFS(node) if node else None          
