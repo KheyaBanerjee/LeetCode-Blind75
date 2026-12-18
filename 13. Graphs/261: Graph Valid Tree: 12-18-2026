@@ -1,0 +1,64 @@
+# Problem link: https://leetcode.com/problems/graph-valid-tree/
+# Difficulty: Medium
+
+# Problem statement:
+# You have a graph of n nodes labeled from 0 to n - 1. You are given an integer n and a list of edges where edges[i] = [ai, bi] indicates that there is an undirected edge between nodes ai and bi in the graph.
+# Return true if the edges of the given graph make up a valid tree, and false otherwise.
+
+
+# Solution: Soln. 1: time complexity O(E+V) and space complexity O(E+V), where E is number of edges and V is number of vertices.
+#           Soln. 2: time complexity O(E+V) and space complexity O(E+V), where E is number of edges and V is number of vertices.
+#           Note: The prev variable is introduced to deal with the edge case that an undirected edge in a graph can be a parent node for a valid tree. 
+
+
+
+
+
+# Soln. 1: DFS, recursive
+class Solution:
+    def validTree(self, n: int, edges: List[List[int]]) -> bool:
+        if not n:
+            return True
+        adjacency_list = {i:[] for i in range(n)}
+        for node1, node2 in edges:
+            adjacency_list[node1].append(node2)
+            adjacency_list[node2].append(node1)
+        visited = set()
+        def DFS(node, prev):
+            if node in visited:
+                return False
+            visited.add(node)
+            for j in adjacency_list[node]:
+                if j == prev:
+                    continue
+                if not DFS(j, node):
+                    return False
+            return True
+        return DFS(0, -1) and len(visited) == n
+
+
+
+
+
+# Soln. 2: BFS, iterative
+class Solution:
+    def validTree(self, n: int, edges: List[List[int]]) -> bool:
+        if n-1 != len(edges):
+            return False
+        graph = [[] for _ in range(n)]
+        for x, y in edges:
+            graph[x].append(y)
+            graph[y].append(x)
+        parents = [-1]*n
+        queue = [0]
+        visited = set()
+        while queue:
+            vertex = queue.pop(0)
+            visited.add(vertex)
+            for neighbor in graph[vertex]:
+                if neighbor not in visited:
+                    parents[neighbor] = vertex
+                    queue.append(neighbor)
+                elif neighbor != parents[vertex]:
+                    return False
+        return len(visited) == n
