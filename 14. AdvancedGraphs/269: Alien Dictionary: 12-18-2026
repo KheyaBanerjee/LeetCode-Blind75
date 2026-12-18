@@ -1,0 +1,48 @@
+# Problem link: https://leetcode.com/problems/alien-dictionary/
+# Difficulty: Hard
+
+# Problem statement:
+# There is a new alien language that uses the English alphabet. However, the order of the letters is unknown to you.
+# You are given a list of strings words from the alien language's dictionary. Now it is claimed that the strings in words are sorted lexicographically by the rules of this new language.
+# If this claim is incorrect, and the given arrangement of string in words cannot correspond to any order of letters, return "".
+# Otherwise, return a string of the unique letters in the new alien language sorted in lexicographically increasing order by the new language's rules. If there are multiple solutions, return any of them.
+
+
+
+# Solution: Soln. 1: time complexity O(L), L is number of unique letters in the words.
+#           Note: Extremely difficult. Need to revisit. 
+
+
+
+
+
+# Topological Sort
+class Solution:
+    def alienOrder(self, words: list[str]) -> str:
+        adjacency_list = {ch:set() for word in words for ch in word}
+        # Check each pair of words
+        for i in range(len(words)-1):
+            word1, word2 = words[i], words[i+1]
+            minLen = min(len(word1), len(word2))
+            if len(word1) > len(word2) and word1[:minLen] == word2[:minLen]:
+                return ""
+            for j in range(minLen):
+                if word1[j] != word2[j]:
+                    adjacency_list[word1[j]].add(word2[j])
+                    break
+        visited = {} # 2 values; False: not visited and True: visited and in the path
+        result = []
+        def DFS(character):
+            if character in visited:
+                return visited[character]
+            visited[character] = True
+            for neighbor in adjacency_list[character]:
+                if DFS(neighbor):
+                    return True
+            visited[character] = False
+            result.append(character)
+        for character in adjacency_list:
+            if DFS(character):
+                return ""
+        result.reverse()
+        return "".join(result)
