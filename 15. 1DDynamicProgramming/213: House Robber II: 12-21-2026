@@ -1,0 +1,52 @@
+# Problem link: https://leetcode.com/problems/house-robber-ii/
+# Difficulty: Medium
+
+# Problem statement:
+# You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed. 
+# All houses at this place are arranged in a circle. That means the first house is the neighbor of the last one. Meanwhile, adjacent houses have a security system connected, and it will automatically contact the police if two adjacent houses were broken into on the same night.
+# Given an integer array nums representing the amount of money of each house, return the maximum amount of money you can rob tonight without alerting the police.
+
+
+
+# Solution: Soln. 1: time complexity O(N) and space complexity O(N).
+#           Soln. 2: time complexity O(N) and space complexity O(1).
+#           Note: Used the HouseRobber helper function which is basically the "House Robber I" problem. The goal is to avoid using the first and last elements of nums in the same DP.
+
+
+
+
+
+
+# Soln. 1: DP with memoization
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+        def HouseRobber(nums):      
+            dp = nums
+            dp[1] = max(dp[0], dp[1])
+            for i in range(2, len(nums)):
+                dp[i] = max(dp[i-1], dp[i-2]+nums[i])
+            return dp[-1]
+        if len(nums) == 1:
+            return nums[0]
+        if len(nums) == 2:
+            return max(nums[0], nums[1])
+        return max(HouseRobber(nums[:-1]), HouseRobber(nums[1:]))
+        
+
+
+
+
+
+
+# Soln. 2: DP without memoization
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+        def HouseRobber1(nums):
+            rob1, rob2 = 0, 0
+            for num in nums:
+                tmp = max(rob1 + num, rob2)
+                rob1 = rob2
+                rob2 = tmp
+            return rob2
+        # Use nums[0] when nums has a single element. For that both nums[1:] and nums[:-1] will be empty
+        return max(nums[0], HouseRobber1(nums[1:]), HouseRobber1(nums[:-1]))
