@@ -1,0 +1,50 @@
+# Problem link: https://leetcode.com/problems/decode-ways/
+# Difficulty: Medium
+
+# Problem statement:
+# Given a string s containing only digits, return the number of ways to decode it. If the entire string cannot be decoded in any valid way, return 0.
+
+
+
+# Solution: Soln. 1: time complexity O(N) and space complexity O(N).
+#           Soln. 2: time complexity O(N) and space complexity O(N).
+#           Note: Soln. 2 does not work.
+
+
+
+
+# Soln. 1: Bottom up, tabulation
+class Solution:
+    def numDecodings(self, s: str) -> int:        
+        dp = [0]*(len(s) + 1)
+        dp[-1] = 1
+        for i in range(len(s)-1, -1, -1):
+            # single-digit letters
+            if s[i] != "0":
+                dp[i] += dp[i+1]
+            # double-digit letters
+            if i < len(s)-1 and (s[i] == "1" or (s[i] == "2" and s[i+1] < "7")):
+                dp[i] += dp[i+2]
+        return dp[0]
+
+
+
+
+
+# Soln. 2: Top down, memorization TIME EXCEEDED
+class Solution:
+    def numDecodings(self, s: str) -> int:        
+        dp = [0]*(len(s)+1)
+        dp[-1] = 1
+        def helper_dp(idx):
+            if idx == len(s):
+                return 1
+            if s[idx] == "0":
+                return 0
+            res = helper_dp(idx + 1)
+            if idx < len(s)-1 and (s[idx] == '1' or (s[idx] == '2' and s[idx+1] <= '6')): # 2 digit
+                res += helper_dp(idx + 2)
+            dp[idx] = res
+            return res
+        return helper_dp(0)
+        
